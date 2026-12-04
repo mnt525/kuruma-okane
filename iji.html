@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>車の維持費シミュレーター【2026年版】年間・月々いくら？軽と普通車を比較</title><meta name="description" content="車の維持費を年間・月々で計算する無料シミュレーター。自動車税・重量税・自賠責・任意保険・ガソリン代・駐車場・車検・メンテ・ローンまで、2026年度の税制に合わせて計算します。">
+<link rel="stylesheet" href="style.css">
+<!-- ANALYTICS: 公開後に計測タグをここに入れる -->
+</head><body>
+<header class="site"><div class="in"><a class="logo" href="./">🚗 クルマのお金計算室</a>
+<nav><a href="iji.html">維持費</a><a href="zei.html">自動車税・重量税</a><a href="gas.html">ガソリン代割り勘</a><a href="kaikae.html">買い替え・ローン</a></nav></div></header>
+<main>
+<h1>車の維持費シミュレーター【2026年版】</h1>
+<p class="lead">わかる所だけ変えればOK。初期値は「よくある金額」が入っています。</p>
+<div class="card">
+<div class="grid">
+<div class="f"><label>車の種類</label><select id="kind"><option value="kei">軽自動車</option><option value="futsu" selected>普通車（登録車）</option><option value="ev">電気自動車（普通車）</option></select></div>
+<div class="f" id="ccBox"><label>排気量 <span class="unit">cc</span></label><input id="cc" type="number" value="1500" inputmode="numeric"></div>
+<div class="f" id="wBox"><label>車両重量 <span class="unit">kg（車検証に記載）</span></label><input id="weight" type="number" value="1200" inputmode="numeric"></div>
+<div class="f"><label>初度登録（年・月）</label><div class="row"><input id="ry" type="number" value="2020" inputmode="numeric"><input id="rm" type="number" value="4" min="1" max="12" inputmode="numeric"></div></div>
+<div class="f"><label>エコカー減税の対象（重量税）</label><select id="eco"><option value="0" selected>いいえ／わからない</option><option value="1">はい（本則税率）</option></select></div>
+<div class="f"><label>年間走行距離 <span class="unit">km</span></label><input id="km" type="number" value="6000" inputmode="numeric"></div>
+<div class="f" id="effBox"><label>実燃費 <span class="unit">km/L</span></label><input id="eff" type="number" value="15" step="0.1" inputmode="decimal"></div>
+<div class="f" id="priceBox"><label>ガソリン単価 <span class="unit">円/L</span></label><input id="price" type="number" value="170" inputmode="numeric"></div>
+<div class="f" id="elecBox" style="display:none"><label>電費・電気代 <span class="unit">円/km</span></label><input id="elec" type="number" value="5" step="0.5" inputmode="decimal"></div>
+<div class="f"><label>駐車場代 <span class="unit">円/月（持ち家なら0）</span></label><input id="park" type="number" value="8000" inputmode="numeric"></div>
+<div class="f"><label>任意保険 <span class="unit">円/年</span></label><input id="ins" type="number" value="70000" inputmode="numeric"></div>
+<div class="f"><label>車検の整備・手数料 <span class="unit">円/回（税・自賠責を除く）</span></label><input id="shaken" type="number" value="50000" inputmode="numeric"></div>
+<div class="f"><label>メンテ（オイル・タイヤ等） <span class="unit">円/年</span></label><input id="mnt" type="number" value="30000" inputmode="numeric"></div>
+<div class="f"><label>洗車・高速・その他 <span class="unit">円/月</span></label><input id="etc" type="number" value="3000" inputmode="numeric"></div>
+<div class="f"><label>ローン返済 <span class="unit">円/月（なければ0）</span></label><input id="loan" type="number" value="0" inputmode="numeric"></div>
+</div>
+<p style="margin-top:14px"><button onclick="calc()">計算する</button> <button class="sub" onclick="share()">結果を共有</button></p>
+</div>
+<div class="result" id="out" style="display:none">
+<div>月々の維持費（目安）</div><div class="big" id="monthly"></div>
+<div class="kpis">
+<div class="kpi"><span>年間合計</span><b id="yearly"></b></div>
+<div class="kpi"><span>1kmあたり</span><b id="perkm"></b></div>
+<div class="kpi"><span>ローン除く月々</span><b id="noloan"></b></div>
+</div>
+<h3>内訳（1年あたり）</h3>
+<table id="tbl"><thead><tr><th>項目</th><th>年額</th><th style="width:35%">割合</th></tr></thead><tbody></tbody></table>
+<p class="note" id="notes"></p>
+</div>
+<div class="ad-slot"><!-- AFFILIATE SLOT: 任意保険の一括見積もり（審査通過後に設置） --></div>
+<div class="tip">💡 維持費で一番動かしやすいのは<b>任意保険</b>と<b>駐車場</b>です。保険は同じ補償でも会社で年1〜3万円変わることがあります。</div>
+
+<h2>車の維持費の内訳と目安</h2>
+<p>車の維持費は大きく「毎年かかる税金」「車検のたびにかかる費用」「乗るほど増える費用」「固定費」に分かれます。このツールは車検費用（重量税・自賠責・整備）を2年に1回として、1年あたりに割って計算しています。</p>
+<table><tr><th>項目</th><th>いつ払う</th><th>目安</th></tr>
+<tr><td>自動車税・軽自動車税</td><td>毎年5月</td><td class="num">軽 10,800円／1.5L 30,500円 など</td></tr>
+<tr><td>重量税</td><td>車検のとき</td><td class="num">1.5t以下の普通車 2年で24,600円（13年未満）</td></tr>
+<tr><td>自賠責保険</td><td>車検のとき</td><td class="num">24か月 普通車17,650円・軽17,540円</td></tr>
+<tr><td>任意保険</td><td>毎年（月払いも）</td><td class="num">年齢・等級で大きく変わる</td></tr>
+<tr><td>ガソリン代</td><td>乗るたび</td><td class="num">走行距離 ÷ 燃費 × 単価</td></tr>
+</table>
+
+<h2>よくある質問</h2>
+<details><summary>軽自動車と普通車、維持費の差はどれくらい？</summary><p>税金だけで見ると、1.5Lの普通車（2019年10月以降登録）は自動車税30,500円＋重量税年12,300円、軽は10,800円＋年3,300円で、年間でおよそ3万円の差です。実際には保険・燃費・駐車場で差が広がったり縮んだりします。車の種類を切り替えて比べてみてください。</p></details>
+<details><summary>13年を超えた車は高くなる？</summary><p>はい。ガソリン車・ディーゼル車は新規登録から13年を超えると自動車税が約15%、重量税も上がります（18年超でさらに上がります）。ハイブリッド車・電気自動車は自動車税の重課の対象外です。</p></details>
+<details><summary>環境性能割はかからないの？</summary><p>2026年3月31日で廃止されました。2026年4月以降に購入した車にはかかりません。</p></details>
+<details><summary>計算結果は正確？</summary><p>税額は公表されている税率表で計算していますが、減免・特例や地域で異なる場合があります。最終的な金額は納税通知書や車検の見積もりでご確認ください。</p></details>
+<p class="note">税額の出典：都道府県の自動車税種別割の税額表（2026年度）、市区町村の軽自動車税種別割の税率、国土交通省・財務省の自動車重量税の資料、経済産業省「令和8年度税制改正（車体課税）」。データ更新：2026年12月。</p>
+</main>
+<footer class="site"><a href="./">トップ</a><a href="about.html">運営者情報・プライバシーポリシー</a><br>© クルマのお金計算室｜計算結果は目安です。正確な税額は都道府県・市区町村の通知でご確認ください。</footer>
+<script src="common.js"></script>
+<script>
+function toggle(){const k=val("kind");document.getElementById("ccBox").style.display=k==="futsu"?"":"none";document.getElementById("wBox").style.display=k==="kei"?"none":"";
+const ev=k==="ev";["effBox","priceBox"].forEach(i=>document.getElementById(i).style.display=ev?"none":"");document.getElementById("elecBox").style.display=ev?"":"none";}
+document.getElementById("kind").addEventListener("change",toggle);
+function calc(){
+ const k=val("kind"),ry=num("ry"),rm=num("rm")||1,age=ageFrom(ry,rm),eco=val("eco")==="1"||k==="ev";
+ let tax;
+ if(k==="kei") tax=calcKeiTax(ry,rm,age); else tax=calcJidoshazei(num("cc"),ry,rm,age,k==="ev");
+ const ju=calcJuryo(k==="kei",num("weight"),age,eco);
+ const jibai=(k==="kei"?TAX.jibai.kei24:TAX.jibai.futsu24)/2;
+ const fuel=k==="ev"? num("km")*num("elec") : (num("eff")>0? num("km")/num("eff")*num("price") : 0);
+ const items=[["自動車税・軽自動車税",tax.tax],["重量税（年割）",ju.perYear],["自賠責（年割）",jibai],["任意保険",num("ins")],
+  [k==="ev"?"電気代":"ガソリン代",fuel],["駐車場",num("park")*12],["車検の整備・手数料（年割）",num("shaken")/2],["メンテナンス",num("mnt")],["洗車・高速・その他",num("etc")*12],["ローン返済",num("loan")*12]];
+ const total=items.reduce((a,b)=>a+b[1],0),loanY=num("loan")*12;
+ document.getElementById("monthly").innerHTML=yen(total/12)+"<small> / 月</small>";
+ document.getElementById("yearly").textContent=yen(total);
+ document.getElementById("perkm").textContent=num("km")>0?Math.round(total/num("km")).toLocaleString()+"円":"—";
+ document.getElementById("noloan").textContent=yen((total-loanY)/12);
+ const tb=document.querySelector("#tbl tbody");tb.innerHTML="";
+ items.filter(i=>i[1]>0).sort((a,b)=>b[1]-a[1]).forEach(([n,v])=>{tb.insertAdjacentHTML("beforeend",`<tr><td>${n}</td><td class="num">${yen(v)}</td><td><div class="bar" style="width:${(v/total*100).toFixed(1)}%"></div></td></tr>`)});
+ document.getElementById("notes").textContent=`自動車税：${tax.note}。重量税：${ju.label}。車検は2年ごととして年割しています。`;
+ document.getElementById("out").style.display="";document.getElementById("out").scrollIntoView({behavior:"smooth"});
+}
+function share(){const t=document.getElementById("monthly").textContent;const text=t?`私の車の維持費は月${t.replace("/ 月","").trim()}でした`:"車の維持費シミュレーター";
+ if(navigator.share)navigator.share({text,url:location.href});else{navigator.clipboard&&navigator.clipboard.writeText(text+" "+location.href);alert("コピーしました");}}
+toggle();
+</script></body></html>

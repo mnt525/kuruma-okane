@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ガソリン代 割り勘計算ツール｜距離・燃費から1人いくらか一発計算</title><meta name="description" content="ドライブや旅行のガソリン代を、距離・燃費・ガソリン単価から計算して人数で割り勘。高速代・駐車場代も合算できます。登録なし・無料。">
+<link rel="stylesheet" href="style.css">
+<!-- ANALYTICS: 公開後に計測タグをここに入れる -->
+</head><body>
+<header class="site"><div class="in"><a class="logo" href="./">🚗 クルマのお金計算室</a>
+<nav><a href="iji.html">維持費</a><a href="zei.html">自動車税・重量税</a><a href="gas.html">ガソリン代割り勘</a><a href="kaikae.html">買い替え・ローン</a></nav></div></header>
+<main>
+<h1>ガソリン代 割り勘計算</h1>
+<p class="lead">ドライブ・旅行の「1人いくら？」をすぐ出せます。</p>
+<div class="card"><div class="grid">
+<div class="f"><label>走行距離 <span class="unit">km（往復）</span></label><input id="km" type="number" value="200" inputmode="numeric"></div>
+<div class="f"><label>実燃費 <span class="unit">km/L</span></label><input id="eff" type="number" value="15" step="0.1" inputmode="decimal"></div>
+<div class="f"><label>ガソリン単価 <span class="unit">円/L</span></label><input id="price" type="number" value="170" inputmode="numeric"></div>
+<div class="f"><label>高速代 <span class="unit">円（往復合計）</span></label><input id="toll" type="number" value="0" inputmode="numeric"></div>
+<div class="f"><label>駐車場代など <span class="unit">円</span></label><input id="other" type="number" value="0" inputmode="numeric"></div>
+<div class="f"><label>人数 <span class="unit">人（運転手を含む）</span></label><input id="ppl" type="number" value="4" inputmode="numeric"></div>
+<div class="f"><label>運転手の負担</label><select id="drv"><option value="same">みんなと同じ</option><option value="free">運転手は払わない</option><option value="half">運転手は半額</option></select></div>
+<div class="f"><label>端数</label><select id="rnd"><option value="10">10円単位で切り上げ</option><option value="100">100円単位で切り上げ</option><option value="1">1円単位</option></select></div>
+</div><p style="margin-top:14px"><button onclick="calc()">計算する</button> <button class="sub" onclick="copyText()">LINE用にコピー</button></p></div>
+<div class="result" id="out" style="display:none">
+<div>同乗者1人あたり</div><div class="big" id="each"></div>
+<div class="kpis"><div class="kpi"><span>ガソリン代</span><b id="fuel"></b></div><div class="kpi"><span>合計</span><b id="total"></b></div><div class="kpi"><span>運転手</span><b id="drvPay"></b></div></div>
+</div>
+<h2>ガソリン代の計算式</h2>
+<p><b>ガソリン代 ＝ 走行距離 ÷ 燃費 × ガソリン単価</b><br>例：200km ÷ 15km/L × 170円 ＝ 約2,267円。4人なら1人約570円です。</p>
+<div class="tip">💡 カタログ燃費ではなく、メーターに出る<b>実燃費</b>を入れると実際に近くなります。わからなければカタログ燃費の7〜8割が目安です。</div>
+<h2>よくある質問</h2>
+<details><summary>運転手もお金を払うべき？</summary><p>決まりはありません。運転の負担を考えて「運転手は払わない」「半額」にするグループも多いです。上の「運転手の負担」で切り替えられます。</p></details>
+<details><summary>車を出した人の車の消耗分は？</summary><p>タイヤやオイルなどの消耗を気にするなら、1kmあたり数円を上乗せする方法もあります。「駐車場代など」の欄に足して計算してください。</p></details>
+</main>
+<footer class="site"><a href="./">トップ</a><a href="about.html">運営者情報・プライバシーポリシー</a><br>© クルマのお金計算室｜計算結果は目安です。正確な税額は都道府県・市区町村の通知でご確認ください。</footer>
+<script src="common.js"></script>
+<script>
+let msg="";
+function calc(){const fuel=num("eff")>0?num("km")/num("eff")*num("price"):0,total=fuel+num("toll")+num("other"),n=Math.max(1,num("ppl")),r=parseInt(val("rnd"));
+ const d=val("drv");const w=d==="free"?0:d==="half"?0.5:1;const others=n-1;const unit=total/(others+w||1);
+ const each=Math.ceil(unit/r)*r, drvPay=Math.max(0,Math.round(total-each*others));
+ document.getElementById("each").innerHTML=yen(each)+"<small> / 人</small>";document.getElementById("fuel").textContent=yen(fuel);document.getElementById("total").textContent=yen(total);document.getElementById("drvPay").textContent=yen(drvPay);
+ msg=`🚗 ドライブ代の精算\n距離 ${num("km")}km／ガソリン代 ${yen(fuel)}／高速・駐車場 ${yen(num("toll")+num("other"))}\n合計 ${yen(total)} → 1人 ${yen(each)}\n${location.href}`;
+ document.getElementById("out").style.display="";}
+function copyText(){if(!msg)calc();navigator.clipboard&&navigator.clipboard.writeText(msg).then(()=>alert("コピーしました。LINEに貼り付けてください"));}
+</script></body></html>

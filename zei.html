@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自動車税・重量税 計算ツール【2026年度】排気量・年式から一発計算</title><meta name="description" content="2026年度（令和8年度）の自動車税・軽自動車税・自動車重量税を、排気量・初度登録・車両重量から計算。13年超・18年超の重課、エコカー減税、2019年10月の税率変更に対応。">
+<link rel="stylesheet" href="style.css">
+<!-- ANALYTICS: 公開後に計測タグをここに入れる -->
+</head><body>
+<header class="site"><div class="in"><a class="logo" href="./">🚗 クルマのお金計算室</a>
+<nav><a href="iji.html">維持費</a><a href="zei.html">自動車税・重量税</a><a href="gas.html">ガソリン代割り勘</a><a href="kaikae.html">買い替え・ローン</a></nav></div></header>
+<main>
+<h1>自動車税・重量税 計算ツール【2026年度】</h1>
+<p class="lead">毎年5月の自動車税と、車検のときの重量税がわかります。</p>
+<div class="card"><div class="grid">
+<div class="f"><label>車の種類</label><select id="kind"><option value="futsu">普通車（登録車）</option><option value="kei">軽自動車</option><option value="ev">電気自動車（普通車）</option></select></div>
+<div class="f" id="ccBox"><label>排気量 <span class="unit">cc</span></label><input id="cc" type="number" value="2000" inputmode="numeric"></div>
+<div class="f" id="wBox"><label>車両重量 <span class="unit">kg</span></label><input id="weight" type="number" value="1400" inputmode="numeric"></div>
+<div class="f"><label>初度登録（年・月）</label><div class="row"><input id="ry" type="number" value="2015" inputmode="numeric"><input id="rm" type="number" value="6" inputmode="numeric"></div></div>
+<div class="f"><label>エコカー減税の対象（重量税）</label><select id="eco"><option value="0">いいえ／わからない</option><option value="1">はい（本則税率）</option></select></div>
+</div><p style="margin-top:14px"><button onclick="calc()">計算する</button></p></div>
+<div class="result" id="out" style="display:none">
+<div class="kpis">
+<div class="kpi"><span>自動車税（毎年）</span><b id="t1"></b><span id="n1"></span></div>
+<div class="kpi"><span>重量税（車検2年分）</span><b id="t2"></b><span id="n2"></span></div>
+<div class="kpi"><span>自賠責（24か月）</span><b id="t3"></b></div>
+</div>
+<p id="warn" class="tip" style="display:none;margin-top:12px"></p>
+</div>
+<div class="ad-slot"><!-- AFFILIATE SLOT: 車買取の一括査定（審査通過後に設置） --></div>
+<h2>自動車税（種別割）の税額表</h2>
+<p>自家用乗用車・年額。2019年10月1日以降に初めて登録された車は税額が下がっています。</p>
+<table><tr><th>排気量</th><th>2019年10月以降登録</th><th>2019年9月以前登録</th></tr>
+<tr><td>1,000cc以下</td><td class="num">25,000円</td><td class="num">29,500円</td></tr><tr><td>1,000cc超〜1,500cc</td><td class="num">30,500円</td><td class="num">34,500円</td></tr><tr><td>1,500cc超〜2,000cc</td><td class="num">36,000円</td><td class="num">39,500円</td></tr><tr><td>2,000cc超〜2,500cc</td><td class="num">43,500円</td><td class="num">45,000円</td></tr><tr><td>2,500cc超〜3,000cc</td><td class="num">50,000円</td><td class="num">51,000円</td></tr><tr><td>3,000cc超〜3,500cc</td><td class="num">57,000円</td><td class="num">58,000円</td></tr><tr><td>3,500cc超〜4,000cc</td><td class="num">65,500円</td><td class="num">66,500円</td></tr><tr><td>4,000cc超〜4,500cc</td><td class="num">75,500円</td><td class="num">76,500円</td></tr><tr><td>4,500cc超〜6,000cc</td><td class="num">87,000円</td><td class="num">88,000円</td></tr><tr><td>6,000cc超</td><td class="num">110,000円</td><td class="num">111,000円</td></tr></table>
+<p class="note">軽自動車税（四輪乗用・自家用）は、2015年4月以降の新規検査 10,800円、2015年3月以前 7,200円、13年超 12,900円です。</p>
+<h2>重量税の税額（自家用乗用・2年分）</h2>
+<table><tr><th>区分</th><th>普通車 0.5tごと</th><th>軽自動車</th></tr>
+<tr><td>エコカー（本則税率）</td><td class="num">5,000円</td><td class="num">5,000円</td></tr>
+<tr><td>13年未満</td><td class="num">8,200円</td><td class="num">6,600円</td></tr>
+<tr><td>13年超</td><td class="num">11,400円</td><td class="num">8,200円</td></tr>
+<tr><td>18年超</td><td class="num">12,600円</td><td class="num">8,800円</td></tr></table>
+<p class="note">エコカー減税で免税・減税になる車はさらに安くなります。正確な金額は車検の見積もりで確認できます。</p>
+<h2>2026年度の主な変更点</h2>
+<ul><li>環境性能割は2026年3月31日で廃止。</li><li>エコカー減税は燃費基準を引き上げて2年延長（2026年5月〜2028年4月）。</li><li>グリーン化特例は2年延長（電気自動車などは翌年度の自動車税が約75%軽減）。</li></ul>
+<h2>よくある質問</h2>
+<details><summary>13年超はいつから重課になる？</summary><p>ガソリン車・ディーゼル車は、新規登録から13年を超えた年度から自動車税が約15%上がります。ハイブリッド車・電気自動車・天然ガス車は対象外です。</p></details>
+<details><summary>自動車税はいつ払う？</summary><p>毎年4月1日時点の所有者に、5月ごろ納税通知書が届きます。期限は多くの地域で5月末です。</p></details>
+<p class="note">出典：都道府県の自動車税種別割の税額表（2026年度）、市区町村の軽自動車税種別割の税率、自動車重量税の税率表、経済産業省「令和8年度税制改正（車体課税）」。データ更新：2026年12月。</p>
+</main>
+<footer class="site"><a href="./">トップ</a><a href="about.html">運営者情報・プライバシーポリシー</a><br>© クルマのお金計算室｜計算結果は目安です。正確な税額は都道府県・市区町村の通知でご確認ください。</footer>
+<script src="common.js"></script>
+<script>
+function toggle(){const k=val("kind");document.getElementById("ccBox").style.display=k==="futsu"?"":"none";document.getElementById("wBox").style.display=k==="kei"?"none":"";}
+document.getElementById("kind").addEventListener("change",toggle);
+function calc(){const k=val("kind"),ry=num("ry"),rm=num("rm")||1,age=ageFrom(ry,rm),eco=val("eco")==="1"||k==="ev";
+ const t=k==="kei"?calcKeiTax(ry,rm,age):calcJidoshazei(num("cc"),ry,rm,age,k==="ev");
+ const j=calcJuryo(k==="kei",num("weight"),age,eco);
+ document.getElementById("t1").textContent=yen(t.tax);document.getElementById("n1").textContent=t.note;
+ document.getElementById("t2").textContent=yen(j.perYear*2);document.getElementById("n2").textContent=j.label;
+ document.getElementById("t3").textContent=yen(k==="kei"?TAX.jibai.kei24:TAX.jibai.futsu24);
+ const w=document.getElementById("warn");
+ if(age>=12&&age<13&&k!=="ev"){w.style.display="";w.textContent="⚠ もうすぐ13年です。13年を超えると自動車税と重量税が上がります。乗り換えるなら今が比べどきです。";}
+ else if(age>=13&&k!=="ev"){w.style.display="";w.textContent="13年超の重課がかかっています。ハイブリッド車は自動車税の重課の対象外なので、実際の金額は納税通知書をご確認ください。";}
+ else w.style.display="none";
+ document.getElementById("out").style.display="";document.getElementById("out").scrollIntoView({behavior:"smooth"});}
+toggle();
+</script></body></html>

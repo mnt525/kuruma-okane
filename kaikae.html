@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>車の買い替えシミュレーター｜乗り続けると買い替え、5年でどっちが安い？ローン計算つき</title><meta name="description" content="今の車に乗り続ける場合と買い替える場合の総額を、査定額・維持費・修理費・ローン金利から比較。ローンの月々の支払いと利息も計算できる無料ツールです。">
+<link rel="stylesheet" href="style.css">
+<!-- ANALYTICS: 公開後に計測タグをここに入れる -->
+</head><body>
+<header class="site"><div class="in"><a class="logo" href="./">🚗 クルマのお金計算室</a>
+<nav><a href="iji.html">維持費</a><a href="zei.html">自動車税・重量税</a><a href="gas.html">ガソリン代割り勘</a><a href="kaikae.html">買い替え・ローン</a></nav></div></header>
+<main>
+<h1>車の買い替えシミュレーター（ローン計算つき）</h1>
+<p class="lead">「今の車に乗り続ける」と「買い替える」、この先◯年でどちらが安いか比べます。</p>
+<div class="card"><h3>今の車</h3><div class="grid">
+<div class="f"><label>今売ったときの査定額 <span class="unit">円</span></label><input id="sateiNow" type="number" value="500000" inputmode="numeric"></div>
+<div class="f"><label>◯年後に売ったときの査定額 <span class="unit">円（わからなければ0）</span></label><input id="sateiLater" type="number" value="100000" inputmode="numeric"></div>
+<div class="f"><label>年間の維持費 <span class="unit">円/年（<a href="iji.html">維持費シミュレーター</a>で計算）</span></label><input id="ijiOld" type="number" value="380000" inputmode="numeric"></div>
+<div class="f"><label>これからの修理費の見込み <span class="unit">円/年</span></label><input id="repair" type="number" value="60000" inputmode="numeric"></div>
+</div>
+<h3>買い替える車</h3><div class="grid">
+<div class="f"><label>車両価格（諸費用込み） <span class="unit">円</span></label><input id="price" type="number" value="2500000" inputmode="numeric"></div>
+<div class="f"><label>頭金 <span class="unit">円（査定額とは別）</span></label><input id="down" type="number" value="0" inputmode="numeric"></div>
+<div class="f"><label>ローン金利 <span class="unit">%/年</span></label><input id="rate" type="number" value="3.9" step="0.1" inputmode="decimal"></div>
+<div class="f"><label>ローン回数 <span class="unit">回（月）</span></label><select id="n"><option>36</option><option>48</option><option selected>60</option><option>72</option><option>84</option></select></div>
+<div class="f"><label>年間の維持費 <span class="unit">円/年（ローン除く）</span></label><input id="ijiNew" type="number" value="330000" inputmode="numeric"></div>
+<div class="f"><label>◯年後の査定額 <span class="unit">円</span></label><input id="newLater" type="number" value="1000000" inputmode="numeric"></div>
+</div>
+<h3>比べる期間</h3><div class="grid"><div class="f"><label>年数</label><select id="yrs"><option>3</option><option selected>5</option><option>7</option></select></div></div>
+<p style="margin-top:14px"><button onclick="calc()">比べる</button></p></div>
+<div class="result" id="out" style="display:none">
+<div id="verdict" style="font-weight:700;font-size:18px"></div><div class="big" id="diff"></div>
+<div class="kpis"><div class="kpi"><span>乗り続ける（実質負担）</span><b id="keep"></b></div><div class="kpi"><span>買い替える（実質負担）</span><b id="swap"></b></div><div class="kpi"><span>ローン月々</span><b id="monthly"></b></div><div class="kpi"><span>利息の合計</span><b id="interest"></b></div></div>
+<p class="note">実質負担＝期間中に払うお金（維持費・修理費・車の代金と利息）−期間の終わりに車を売ったときの査定額。今の車の査定額は、買い替えるときに車の代金に充てる計算です。</p>
+</div>
+<div class="ad-slot"><!-- AFFILIATE SLOT: 車買取の一括査定（審査通過後に設置） --></div>
+<div class="tip">💡 このシミュレーションで一番結果を動かすのは<b>今の車の査定額</b>です。下取りだけで決めず、買取店の査定と比べると数万〜数十万円変わることがあります。</div>
+<h2>買い替えどきの目安</h2>
+<ul><li><b>13年目の前</b>：13年を超えると自動車税が約15%、重量税も上がります（<a href="zei.html">税金を計算</a>）。</li>
+<li><b>車検の前</b>：車検代と、その後2年乗る価値を比べやすいタイミングです。</li>
+<li><b>大きな修理が見えてきたとき</b>：タイミングベルト、ハイブリッド電池、ミッションなど。</li></ul>
+<h2>よくある質問</h2>
+<details><summary>ローン金利はどれくらい？</summary><p>銀行のマイカーローンは年2〜4%台、ディーラーローンは年3〜8%台が多いです。金利が1%違うと、250万円・60回で利息が6〜7万円変わります。</p></details>
+<details><summary>残価設定ローンは？</summary><p>月々は安くなりますが、最後に残価を払うか車を返す必要があります。比べるときは「◯年後の査定額」に残価を入れ、ローンは残価を除いた額で計算すると近くなります。</p></details>
+</main>
+<footer class="site"><a href="./">トップ</a><a href="about.html">運営者情報・プライバシーポリシー</a><br>© クルマのお金計算室｜計算結果は目安です。正確な税額は都道府県・市区町村の通知でご確認ください。</footer>
+<script src="common.js"></script>
+<script>
+function pay(P,r,n){const m=r/100/12;return m===0?P/n:P*m/(1-Math.pow(1+m,-n));}
+function calc(){const y=parseInt(val("yrs")),n=parseInt(val("n"));
+ const keep=(num("ijiOld")+num("repair"))*y-num("sateiLater");
+ const P=Math.max(0,num("price")-num("down")-num("sateiNow"));const m=pay(P,num("rate"),n);
+ const months=Math.min(n,y*12);let paid=m*months;
+ // 期間内に終わらない場合の残債（期間終了時に一括返済して売る想定）
+ const mm=num("rate")/100/12;let rem=0;if(n>y*12){rem=mm===0?P-m*y*12:P*Math.pow(1+mm,y*12)-m*(Math.pow(1+mm,y*12)-1)/mm;}
+ const swap=num("down")+paid+rem+num("ijiNew")*y-num("newLater");
+ const d=keep-swap;
+ document.getElementById("keep").textContent=yen(keep);document.getElementById("swap").textContent=yen(swap);
+ document.getElementById("monthly").textContent=yen(m);document.getElementById("interest").textContent=yen(m*n-P);
+ document.getElementById("verdict").textContent=`${y}年間で見ると、`+(d>=0?"買い替えた方が安い":"乗り続けた方が安い");
+ document.getElementById("diff").innerHTML=yen(Math.abs(d))+"<small> の差</small>";
+ document.getElementById("out").style.display="";document.getElementById("out").scrollIntoView({behavior:"smooth"});}
+</script></body></html>
