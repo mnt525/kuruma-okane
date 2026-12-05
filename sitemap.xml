@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<!-- BASE_URL は公開時に置き換える -->
-<url><loc>BASE_URL/</loc></url><url><loc>BASE_URL/iji.html</loc></url><url><loc>BASE_URL/zei.html</loc></url><url><loc>BASE_URL/gas.html</loc></url><url><loc>BASE_URL/kaikae.html</loc></url><url><loc>BASE_URL/about.html</loc></url>
+<url><loc>https://mnt525.github.io/kuruma-okane/</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://mnt525.github.io/kuruma-okane/iji.html</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://mnt525.github.io/kuruma-okane/zei.html</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://mnt525.github.io/kuruma-okane/gas.html</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://mnt525.github.io/kuruma-okane/kaikae.html</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://mnt525.github.io/kuruma-okane/about.html</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://mnt525.github.io/kuruma-okane/kiji/</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://mnt525.github.io/kuruma-okane/kiji/kei-futsu-hikaku.html</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://mnt525.github.io/kuruma-okane/kiji/13nen-juka.html</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://mnt525.github.io/kuruma-okane/kiji/kankyo-seinou-wari.html</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://mnt525.github.io/kuruma-okane/kiji/jidoshazei-itsu.html</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://mnt525.github.io/kuruma-okane/kiji/shitadori-kaitori.html</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://mnt525.github.io/kuruma-okane/kiji/gas-setsuyaku.html</loc><lastmod>2026-12-05</lastmod></url>
 </urlset>

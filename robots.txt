@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://mnt525.github.io/kuruma-okane/sitemap.xml
